@@ -1,0 +1,13 @@
+fastapi
+uvicorn[standard]
+sqlalchemy
+pymysql
+python-dotenv
+pydantic-settings
+pandas
+chromadb
+sentence-transformers
+groq
+streamlit
+requests
+pandas
