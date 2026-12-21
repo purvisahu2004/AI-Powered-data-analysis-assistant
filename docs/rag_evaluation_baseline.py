@@ -39,3 +39,27 @@
 - Compare retrieval configurations.
 - Evaluate retrieval with and without RAG during SQL generation.
 '''
+
+'''========== SQL EVALUATION REPORT ==========
+total_tests: 4
+generation_success: 4
+execution_success: 4
+reference_success: 4
+semantic_correct: 4
+sql_generation_success_rate: 100.0
+sql_execution_success_rate: 100.0
+sql_semantic_accuracy: 100.0
+'''
+
+'''
+
+========== SQL EVALUATION REPORT ==========
+total_tests: 10
+generation_success: 9
+execution_success: 9
+reference_success: 9
+semantic_correct: 8
+sql_generation_success_rate: 90.0
+sql_execution_success_rate: 90.0
+sql_semantic_accuracy: 88.89
+'''

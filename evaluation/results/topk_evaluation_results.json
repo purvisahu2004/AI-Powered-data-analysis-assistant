@@ -1,0 +1,863 @@
+{
+    "evaluation_type": "Pre-reranking Top-K Evaluation",
+    "evaluation_date": "2026-12-21T12:56:39.214236",
+    "total_questions": 24,
+    "indexed_chunks": 13,
+    "candidate_k_values": [
+        3,
+        10,
+        20
+    ],
+    "overall_recall": {
+        "recall_at_3": 0.6756944444444444,
+        "recall_at_10": 0.9812500000000001,
+        "recall_at_20": 1.0
+    },
+    "difficulty_recall": {
+        "easy": {
+            "recall_at_3": 0.9583333333333334,
+            "recall_at_10": 1.0,
+            "recall_at_20": 1.0
+        },
+        "medium": {
+            "recall_at_3": 0.53125,
+            "recall_at_10": 0.96875,
+            "recall_at_20": 1.0
+        },
+        "hard": {
+            "recall_at_3": 0.5375,
+            "recall_at_10": 0.975,
+            "recall_at_20": 1.0
+        }
+    },
+    "question_results": [
+        {
+            "question": "What columns are available in the customers table?",
+            "difficulty": "easy",
+            "relevant_sources": [
+                "database_schema.md"
+            ],
+            "results": {
+                "recall_at_3": 1.0,
+                "hit_rate_at_3": 1.0,
+                "sources_at_3": [
+                    "database_schema.md"
+                ],
+                "recall_at_10": 1.0,
+                "hit_rate_at_10": 1.0,
+                "sources_at_10": [
+                    "database_schema.md",
+                    "question_sql_example.md",
+                    "table_relationships.md",
+                    "business_metrics.md"
+                ],
+                "recall_at_20": 1.0,
+                "hit_rate_at_20": 1.0,
+                "sources_at_20": [
+                    "database_schema.md",
+                    "question_sql_example.md",
+                    "table_relationships.md",
+                    "business_metrics.md",
+                    "business_rules.md"
+                ]
+            }
+        },
+        {
+            "question": "What information is stored in the products table?",
+            "difficulty": "easy",
+            "relevant_sources": [
+                "database_schema.md"
+            ],
+            "results": {
+                "recall_at_3": 1.0,
+                "hit_rate_at_3": 1.0,
+                "sources_at_3": [
+                    "database_schema.md"
+                ],
+                "recall_at_10": 1.0,
+                "hit_rate_at_10": 1.0,
+                "sources_at_10": [
+                    "database_schema.md",
+                    "question_sql_example.md",
+                    "table_relationships.md",
+                    "business_metrics.md"
+                ],
+                "recall_at_20": 1.0,
+                "hit_rate_at_20": 1.0,
+                "sources_at_20": [
+                    "database_schema.md",
+                    "question_sql_example.md",
+                    "table_relationships.md",
+                    "business_metrics.md",
+                    "business_rules.md"
+                ]
+            }
+        },
+        {
+            "question": "What are the possible statuses of an order?",
+            "difficulty": "easy",
+            "relevant_sources": [
+                "business_rules.md",
+                "database_schema.md"
+            ],
+            "results": {
+                "recall_at_3": 1.0,
+                "hit_rate_at_3": 1.0,
+                "sources_at_3": [
+                    "table_relationships.md",
+                    "business_rules.md",
+                    "database_schema.md"
+                ],
+                "recall_at_10": 1.0,
+                "hit_rate_at_10": 1.0,
+                "sources_at_10": [
+                    "table_relationships.md",
+                    "business_rules.md",
+                    "database_schema.md",
+                    "business_metrics.md",
+                    "question_sql_example.md"
+                ],
+                "recall_at_20": 1.0,
+                "hit_rate_at_20": 1.0,
+                "sources_at_20": [
+                    "table_relationships.md",
+                    "business_rules.md",
+                    "database_schema.md",
+                    "business_metrics.md",
+                    "question_sql_example.md"
+                ]
+            }
+        },
+        {
+            "question": "What payment methods are recorded in the database?",
+            "difficulty": "easy",
+            "relevant_sources": [
+                "database_schema.md"
+            ],
+            "results": {
+                "recall_at_3": 1.0,
+                "hit_rate_at_3": 1.0,
+                "sources_at_3": [
+                    "database_schema.md",
+                    "question_sql_example.md",
+                    "table_relationships.md"
+                ],
+                "recall_at_10": 1.0,
+                "hit_rate_at_10": 1.0,
+                "sources_at_10": [
+                    "database_schema.md",
+                    "question_sql_example.md",
+                    "table_relationships.md",
+                    "business_rules.md",
+                    "business_metrics.md"
+                ],
+                "recall_at_20": 1.0,
+                "hit_rate_at_20": 1.0,
+                "sources_at_20": [
+                    "database_schema.md",
+                    "question_sql_example.md",
+                    "table_relationships.md",
+                    "business_rules.md",
+                    "business_metrics.md"
+                ]
+            }
+        },
+        {
+            "question": "How can I calculate the total number of customers?",
+            "difficulty": "easy",
+            "relevant_sources": [
+                "business_metrics.md",
+                "database_schema.md",
+                "question_sql_example.md"
+            ],
+            "results": {
+                "recall_at_3": 0.6666666666666666,
+                "hit_rate_at_3": 1.0,
+                "sources_at_3": [
+                    "business_metrics.md",
+                    "question_sql_example.md"
+                ],
+                "recall_at_10": 1.0,
+                "hit_rate_at_10": 1.0,
+                "sources_at_10": [
+                    "business_metrics.md",
+                    "question_sql_example.md",
+                    "business_rules.md",
+                    "database_schema.md"
+                ],
+                "recall_at_20": 1.0,
+                "hit_rate_at_20": 1.0,
+                "sources_at_20": [
+                    "business_metrics.md",
+                    "question_sql_example.md",
+                    "business_rules.md",
+                    "database_schema.md",
+                    "table_relationships.md"
+                ]
+            }
+        },
+        {
+            "question": "How can I find the average price of all products?",
+            "difficulty": "easy",
+            "relevant_sources": [
+                "database_schema.md",
+                "question_sql_example.md"
+            ],
+            "results": {
+                "recall_at_3": 1.0,
+                "hit_rate_at_3": 1.0,
+                "sources_at_3": [
+                    "question_sql_example.md",
+                    "database_schema.md",
+                    "business_metrics.md"
+                ],
+                "recall_at_10": 1.0,
+                "hit_rate_at_10": 1.0,
+                "sources_at_10": [
+                    "question_sql_example.md",
+                    "database_schema.md",
+                    "business_metrics.md",
+                    "business_rules.md"
+                ],
+                "recall_at_20": 1.0,
+                "hit_rate_at_20": 1.0,
+                "sources_at_20": [
+                    "question_sql_example.md",
+                    "database_schema.md",
+                    "business_metrics.md",
+                    "business_rules.md",
+                    "table_relationships.md"
+                ]
+            }
+        },
+        {
+            "question": "What is the relationship between categories and products?",
+            "difficulty": "easy",
+            "relevant_sources": [
+                "database_schema.md",
+                "table_relationships.md"
+            ],
+            "results": {
+                "recall_at_3": 1.0,
+                "hit_rate_at_3": 1.0,
+                "sources_at_3": [
+                    "table_relationships.md",
+                    "database_schema.md"
+                ],
+                "recall_at_10": 1.0,
+                "hit_rate_at_10": 1.0,
+                "sources_at_10": [
+                    "table_relationships.md",
+                    "database_schema.md",
+                    "business_metrics.md",
+                    "question_sql_example.md"
+                ],
+                "recall_at_20": 1.0,
+                "hit_rate_at_20": 1.0,
+                "sources_at_20": [
+                    "table_relationships.md",
+                    "database_schema.md",
+                    "business_metrics.md",
+                    "question_sql_example.md",
+                    "business_rules.md"
+                ]
+            }
+        },
+        {
+            "question": "Which column stores the quantity of a purchased product?",
+            "difficulty": "easy",
+            "relevant_sources": [
+                "database_schema.md"
+            ],
+            "results": {
+                "recall_at_3": 1.0,
+                "hit_rate_at_3": 1.0,
+                "sources_at_3": [
+                    "database_schema.md",
+                    "question_sql_example.md"
+                ],
+                "recall_at_10": 1.0,
+                "hit_rate_at_10": 1.0,
+                "sources_at_10": [
+                    "database_schema.md",
+                    "question_sql_example.md",
+                    "business_metrics.md",
+                    "business_rules.md"
+                ],
+                "recall_at_20": 1.0,
+                "hit_rate_at_20": 1.0,
+                "sources_at_20": [
+                    "database_schema.md",
+                    "question_sql_example.md",
+                    "business_metrics.md",
+                    "business_rules.md",
+                    "table_relationships.md"
+                ]
+            }
+        },
+        {
+            "question": "How can I calculate total revenue?",
+            "difficulty": "medium",
+            "relevant_sources": [
+                "business_metrics.md",
+                "business_rules.md",
+                "question_sql_example.md"
+            ],
+            "results": {
+                "recall_at_3": 1.0,
+                "hit_rate_at_3": 1.0,
+                "sources_at_3": [
+                    "question_sql_example.md",
+                    "business_rules.md",
+                    "business_metrics.md"
+                ],
+                "recall_at_10": 1.0,
+                "hit_rate_at_10": 1.0,
+                "sources_at_10": [
+                    "question_sql_example.md",
+                    "business_rules.md",
+                    "business_metrics.md",
+                    "database_schema.md"
+                ],
+                "recall_at_20": 1.0,
+                "hit_rate_at_20": 1.0,
+                "sources_at_20": [
+                    "question_sql_example.md",
+                    "business_rules.md",
+                    "business_metrics.md",
+                    "database_schema.md",
+                    "table_relationships.md"
+                ]
+            }
+        },
+        {
+            "question": "Which tables are connected to the orders table?",
+            "difficulty": "medium",
+            "relevant_sources": [
+                "database_schema.md",
+                "table_relationships.md"
+            ],
+            "results": {
+                "recall_at_3": 1.0,
+                "hit_rate_at_3": 1.0,
+                "sources_at_3": [
+                    "database_schema.md",
+                    "table_relationships.md"
+                ],
+                "recall_at_10": 1.0,
+                "hit_rate_at_10": 1.0,
+                "sources_at_10": [
+                    "database_schema.md",
+                    "table_relationships.md",
+                    "question_sql_example.md",
+                    "business_metrics.md"
+                ],
+                "recall_at_20": 1.0,
+                "hit_rate_at_20": 1.0,
+                "sources_at_20": [
+                    "database_schema.md",
+                    "table_relationships.md",
+                    "question_sql_example.md",
+                    "business_metrics.md",
+                    "business_rules.md"
+                ]
+            }
+        },
+        {
+            "question": "How can I find the top-selling products?",
+            "difficulty": "medium",
+            "relevant_sources": [
+                "business_metrics.md",
+                "database_schema.md",
+                "question_sql_example.md",
+                "table_relationships.md"
+            ],
+            "results": {
+                "recall_at_3": 0.5,
+                "hit_rate_at_3": 1.0,
+                "sources_at_3": [
+                    "business_metrics.md",
+                    "question_sql_example.md"
+                ],
+                "recall_at_10": 1.0,
+                "hit_rate_at_10": 1.0,
+                "sources_at_10": [
+                    "business_metrics.md",
+                    "question_sql_example.md",
+                    "business_rules.md",
+                    "database_schema.md",
+                    "table_relationships.md"
+                ],
+                "recall_at_20": 1.0,
+                "hit_rate_at_20": 1.0,
+                "sources_at_20": [
+                    "business_metrics.md",
+                    "question_sql_example.md",
+                    "business_rules.md",
+                    "database_schema.md",
+                    "table_relationships.md"
+                ]
+            }
+        },
+        {
+            "question": "How should cancelled orders be handled when calculating revenue?",
+            "difficulty": "medium",
+            "relevant_sources": [
+                "business_metrics.md",
+                "business_rules.md",
+                "database_schema.md"
+            ],
+            "results": {
+                "recall_at_3": 0.3333333333333333,
+                "hit_rate_at_3": 1.0,
+                "sources_at_3": [
+                    "business_rules.md",
+                    "question_sql_example.md"
+                ],
+                "recall_at_10": 1.0,
+                "hit_rate_at_10": 1.0,
+                "sources_at_10": [
+                    "business_rules.md",
+                    "question_sql_example.md",
+                    "business_metrics.md",
+                    "table_relationships.md",
+                    "database_schema.md"
+                ],
+                "recall_at_20": 1.0,
+                "hit_rate_at_20": 1.0,
+                "sources_at_20": [
+                    "business_rules.md",
+                    "question_sql_example.md",
+                    "business_metrics.md",
+                    "table_relationships.md",
+                    "database_schema.md"
+                ]
+            }
+        },
+        {
+            "question": "How many customers are there in each city?",
+            "difficulty": "medium",
+            "relevant_sources": [
+                "database_schema.md",
+                "question_sql_example.md"
+            ],
+            "results": {
+                "recall_at_3": 0.5,
+                "hit_rate_at_3": 1.0,
+                "sources_at_3": [
+                    "question_sql_example.md"
+                ],
+                "recall_at_10": 1.0,
+                "hit_rate_at_10": 1.0,
+                "sources_at_10": [
+                    "question_sql_example.md",
+                    "table_relationships.md",
+                    "business_metrics.md",
+                    "database_schema.md",
+                    "business_rules.md"
+                ],
+                "recall_at_20": 1.0,
+                "hit_rate_at_20": 1.0,
+                "sources_at_20": [
+                    "question_sql_example.md",
+                    "table_relationships.md",
+                    "business_metrics.md",
+                    "database_schema.md",
+                    "business_rules.md"
+                ]
+            }
+        },
+        {
+            "question": "How can I calculate revenue generated by each product category?",
+            "difficulty": "medium",
+            "relevant_sources": [
+                "business_metrics.md",
+                "database_schema.md",
+                "question_sql_example.md",
+                "table_relationships.md"
+            ],
+            "results": {
+                "recall_at_3": 0.25,
+                "hit_rate_at_3": 1.0,
+                "sources_at_3": [
+                    "question_sql_example.md",
+                    "business_rules.md"
+                ],
+                "recall_at_10": 0.75,
+                "hit_rate_at_10": 1.0,
+                "sources_at_10": [
+                    "question_sql_example.md",
+                    "business_rules.md",
+                    "business_metrics.md",
+                    "database_schema.md"
+                ],
+                "recall_at_20": 1.0,
+                "hit_rate_at_20": 1.0,
+                "sources_at_20": [
+                    "question_sql_example.md",
+                    "business_rules.md",
+                    "business_metrics.md",
+                    "database_schema.md",
+                    "table_relationships.md"
+                ]
+            }
+        },
+        {
+            "question": "How can I calculate the total number of orders placed by each customer?",
+            "difficulty": "medium",
+            "relevant_sources": [
+                "database_schema.md",
+                "question_sql_example.md",
+                "table_relationships.md"
+            ],
+            "results": {
+                "recall_at_3": 0.3333333333333333,
+                "hit_rate_at_3": 1.0,
+                "sources_at_3": [
+                    "question_sql_example.md",
+                    "business_metrics.md"
+                ],
+                "recall_at_10": 1.0,
+                "hit_rate_at_10": 1.0,
+                "sources_at_10": [
+                    "question_sql_example.md",
+                    "business_metrics.md",
+                    "business_rules.md",
+                    "database_schema.md",
+                    "table_relationships.md"
+                ],
+                "recall_at_20": 1.0,
+                "hit_rate_at_20": 1.0,
+                "sources_at_20": [
+                    "question_sql_example.md",
+                    "business_metrics.md",
+                    "business_rules.md",
+                    "database_schema.md",
+                    "table_relationships.md"
+                ]
+            }
+        },
+        {
+            "question": "How do I calculate the percentage of cancelled orders?",
+            "difficulty": "medium",
+            "relevant_sources": [
+                "business_metrics.md",
+                "business_rules.md",
+                "database_schema.md"
+            ],
+            "results": {
+                "recall_at_3": 0.3333333333333333,
+                "hit_rate_at_3": 1.0,
+                "sources_at_3": [
+                    "business_rules.md",
+                    "question_sql_example.md"
+                ],
+                "recall_at_10": 1.0,
+                "hit_rate_at_10": 1.0,
+                "sources_at_10": [
+                    "business_rules.md",
+                    "question_sql_example.md",
+                    "database_schema.md",
+                    "business_metrics.md",
+                    "table_relationships.md"
+                ],
+                "recall_at_20": 1.0,
+                "hit_rate_at_20": 1.0,
+                "sources_at_20": [
+                    "business_rules.md",
+                    "question_sql_example.md",
+                    "database_schema.md",
+                    "business_metrics.md",
+                    "table_relationships.md"
+                ]
+            }
+        },
+        {
+            "question": "What is the difference between completed-order revenue and collected revenue?",
+            "difficulty": "hard",
+            "relevant_sources": [
+                "business_metrics.md",
+                "business_rules.md",
+                "database_schema.md"
+            ],
+            "results": {
+                "recall_at_3": 0.6666666666666666,
+                "hit_rate_at_3": 1.0,
+                "sources_at_3": [
+                    "business_rules.md",
+                    "business_metrics.md",
+                    "question_sql_example.md"
+                ],
+                "recall_at_10": 1.0,
+                "hit_rate_at_10": 1.0,
+                "sources_at_10": [
+                    "business_rules.md",
+                    "business_metrics.md",
+                    "question_sql_example.md",
+                    "table_relationships.md",
+                    "database_schema.md"
+                ],
+                "recall_at_20": 1.0,
+                "hit_rate_at_20": 1.0,
+                "sources_at_20": [
+                    "business_rules.md",
+                    "business_metrics.md",
+                    "question_sql_example.md",
+                    "table_relationships.md",
+                    "database_schema.md"
+                ]
+            }
+        },
+        {
+            "question": "How can I calculate collected revenue using only successful payments?",
+            "difficulty": "hard",
+            "relevant_sources": [
+                "business_metrics.md",
+                "business_rules.md",
+                "database_schema.md",
+                "question_sql_example.md",
+                "table_relationships.md"
+            ],
+            "results": {
+                "recall_at_3": 0.4,
+                "hit_rate_at_3": 1.0,
+                "sources_at_3": [
+                    "business_rules.md",
+                    "question_sql_example.md"
+                ],
+                "recall_at_10": 1.0,
+                "hit_rate_at_10": 1.0,
+                "sources_at_10": [
+                    "business_rules.md",
+                    "question_sql_example.md",
+                    "business_metrics.md",
+                    "table_relationships.md",
+                    "database_schema.md"
+                ],
+                "recall_at_20": 1.0,
+                "hit_rate_at_20": 1.0,
+                "sources_at_20": [
+                    "business_rules.md",
+                    "question_sql_example.md",
+                    "business_metrics.md",
+                    "table_relationships.md",
+                    "database_schema.md"
+                ]
+            }
+        },
+        {
+            "question": "Which products have never been ordered?",
+            "difficulty": "hard",
+            "relevant_sources": [
+                "database_schema.md",
+                "question_sql_example.md",
+                "table_relationships.md"
+            ],
+            "results": {
+                "recall_at_3": 0.6666666666666666,
+                "hit_rate_at_3": 1.0,
+                "sources_at_3": [
+                    "business_rules.md",
+                    "table_relationships.md",
+                    "database_schema.md"
+                ],
+                "recall_at_10": 1.0,
+                "hit_rate_at_10": 1.0,
+                "sources_at_10": [
+                    "business_rules.md",
+                    "table_relationships.md",
+                    "database_schema.md",
+                    "business_metrics.md",
+                    "question_sql_example.md"
+                ],
+                "recall_at_20": 1.0,
+                "hit_rate_at_20": 1.0,
+                "sources_at_20": [
+                    "business_rules.md",
+                    "table_relationships.md",
+                    "database_schema.md",
+                    "business_metrics.md",
+                    "question_sql_example.md"
+                ]
+            }
+        },
+        {
+            "question": "How can I identify customers who have never placed an order?",
+            "difficulty": "hard",
+            "relevant_sources": [
+                "database_schema.md",
+                "question_sql_example.md",
+                "table_relationships.md"
+            ],
+            "results": {
+                "recall_at_3": 0.6666666666666666,
+                "hit_rate_at_3": 1.0,
+                "sources_at_3": [
+                    "question_sql_example.md",
+                    "table_relationships.md"
+                ],
+                "recall_at_10": 1.0,
+                "hit_rate_at_10": 1.0,
+                "sources_at_10": [
+                    "question_sql_example.md",
+                    "table_relationships.md",
+                    "business_rules.md",
+                    "business_metrics.md",
+                    "database_schema.md"
+                ],
+                "recall_at_20": 1.0,
+                "hit_rate_at_20": 1.0,
+                "sources_at_20": [
+                    "question_sql_example.md",
+                    "table_relationships.md",
+                    "business_rules.md",
+                    "business_metrics.md",
+                    "database_schema.md"
+                ]
+            }
+        },
+        {
+            "question": "How can I find the product that generated the highest historical sales revenue?",
+            "difficulty": "hard",
+            "relevant_sources": [
+                "business_metrics.md",
+                "business_rules.md",
+                "database_schema.md",
+                "question_sql_example.md",
+                "table_relationships.md"
+            ],
+            "results": {
+                "recall_at_3": 0.4,
+                "hit_rate_at_3": 1.0,
+                "sources_at_3": [
+                    "business_metrics.md",
+                    "question_sql_example.md"
+                ],
+                "recall_at_10": 0.8,
+                "hit_rate_at_10": 1.0,
+                "sources_at_10": [
+                    "business_metrics.md",
+                    "question_sql_example.md",
+                    "business_rules.md",
+                    "database_schema.md"
+                ],
+                "recall_at_20": 1.0,
+                "hit_rate_at_20": 1.0,
+                "sources_at_20": [
+                    "business_metrics.md",
+                    "question_sql_example.md",
+                    "business_rules.md",
+                    "database_schema.md",
+                    "table_relationships.md"
+                ]
+            }
+        },
+        {
+            "question": "How can I calculate revenue by payment method without double-counting payments or order items?",
+            "difficulty": "hard",
+            "relevant_sources": [
+                "business_metrics.md",
+                "business_rules.md",
+                "database_schema.md",
+                "table_relationships.md"
+            ],
+            "results": {
+                "recall_at_3": 0.25,
+                "hit_rate_at_3": 1.0,
+                "sources_at_3": [
+                    "business_rules.md",
+                    "question_sql_example.md"
+                ],
+                "recall_at_10": 1.0,
+                "hit_rate_at_10": 1.0,
+                "sources_at_10": [
+                    "business_rules.md",
+                    "question_sql_example.md",
+                    "business_metrics.md",
+                    "table_relationships.md",
+                    "database_schema.md"
+                ],
+                "recall_at_20": 1.0,
+                "hit_rate_at_20": 1.0,
+                "sources_at_20": [
+                    "business_rules.md",
+                    "question_sql_example.md",
+                    "business_metrics.md",
+                    "table_relationships.md",
+                    "database_schema.md"
+                ]
+            }
+        },
+        {
+            "question": "How can I find cities having more than one registered customer?",
+            "difficulty": "hard",
+            "relevant_sources": [
+                "database_schema.md",
+                "question_sql_example.md"
+            ],
+            "results": {
+                "recall_at_3": 0.5,
+                "hit_rate_at_3": 1.0,
+                "sources_at_3": [
+                    "table_relationships.md",
+                    "question_sql_example.md"
+                ],
+                "recall_at_10": 1.0,
+                "hit_rate_at_10": 1.0,
+                "sources_at_10": [
+                    "table_relationships.md",
+                    "question_sql_example.md",
+                    "database_schema.md",
+                    "business_rules.md",
+                    "business_metrics.md"
+                ],
+                "recall_at_20": 1.0,
+                "hit_rate_at_20": 1.0,
+                "sources_at_20": [
+                    "table_relationships.md",
+                    "question_sql_example.md",
+                    "database_schema.md",
+                    "business_rules.md",
+                    "business_metrics.md"
+                ]
+            }
+        },
+        {
+            "question": "How should historical product prices be used when calculating sales from past orders?",
+            "difficulty": "hard",
+            "relevant_sources": [
+                "business_metrics.md",
+                "business_rules.md",
+                "database_schema.md",
+                "question_sql_example.md"
+            ],
+            "results": {
+                "recall_at_3": 0.75,
+                "hit_rate_at_3": 1.0,
+                "sources_at_3": [
+                    "business_rules.md",
+                    "database_schema.md",
+                    "question_sql_example.md"
+                ],
+                "recall_at_10": 1.0,
+                "hit_rate_at_10": 1.0,
+                "sources_at_10": [
+                    "business_rules.md",
+                    "database_schema.md",
+                    "question_sql_example.md",
+                    "business_metrics.md",
+                    "table_relationships.md"
+                ],
+                "recall_at_20": 1.0,
+                "hit_rate_at_20": 1.0,
+                "sources_at_20": [
+                    "business_rules.md",
+                    "database_schema.md",
+                    "question_sql_example.md",
+                    "business_metrics.md",
+                    "table_relationships.md"
+                ]
+            }
+        }
+    ]
+}

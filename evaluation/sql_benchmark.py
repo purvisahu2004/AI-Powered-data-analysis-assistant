@@ -58,6 +58,95 @@ SQL_BENCHMARK = [
                 payment_method
             FROM payments
         """
+    },
+    
+    {
+        "id": 5,
+        "question": "Which customers have never placed an order?",
+        "reference_sql": """
+            SELECT
+                c.customer_id,
+                c.customer_name
+            FROM customers c
+            WHERE NOT EXISTS (
+                SELECT 1
+                FROM orders o
+                WHERE o.customer_id = c.customer_id
+            )
+        """
+    },
+
+    {
+        "id": 6,
+        "question": "What is the average price of all products?",
+        "reference_sql": """
+            SELECT
+                AVG(price) AS average_price
+            FROM products
+        """
+    },
+
+    {
+        "id": 7,
+        "question": "Which cities have more than one registered customer?",
+        "reference_sql": """
+            SELECT
+                city,
+                COUNT(*) AS total_customers
+            FROM customers
+            GROUP BY city
+            HAVING COUNT(*) > 1
+        """
+    },
+
+    {
+        "id": 8,
+        "question": "Show each customer's total number of orders.",
+         "reference_sql": """
+         SELECT
+        c.customer_id,
+        c.customer_name,
+        COUNT(o.order_id) AS total_orders
+        FROM customers c
+        LEFT JOIN orders o
+        ON c.customer_id = o.customer_id
+        GROUP BY c.customer_id, c.customer_name
+        """
+    },
+
+    {
+        "id": 9,
+        "question": "Which products have never been ordered?",
+        "reference_sql": """
+            SELECT
+                p.product_id,
+                p.product_name
+            FROM products p
+            WHERE NOT EXISTS (
+                SELECT 1
+                FROM order_items oi
+                WHERE oi.product_id = p.product_id
+            )
+        """
+    },
+
+    {
+        "id": 10,
+        "question": "What percentage of orders are cancelled?",
+        "reference_sql": """
+            SELECT
+                ROUND(
+                    SUM(CASE
+                        WHEN status = 'Cancelled' THEN 1
+                        ELSE 0
+                    END) * 100.0 / NULLIF(COUNT(*), 0),
+                    2
+                ) AS cancelled_percentage
+            FROM orders
+        """
     }
+
+   
+
 
 ]

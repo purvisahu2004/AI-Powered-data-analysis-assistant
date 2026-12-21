@@ -24,7 +24,10 @@ def calculate_metrics(
     )
 
     # Precision@K
-    precision = len(relevant_retrieved) / k
+    precision = (
+    len(relevant_retrieved) / len(retrieved_at_k)
+    if retrieved_at_k else 0.0
+    )
 
     # Recall@K
     recall = (

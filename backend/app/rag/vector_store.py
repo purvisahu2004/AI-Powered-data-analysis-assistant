@@ -31,6 +31,12 @@ def build_vector_store():
     for document in documents:
 
         chunks = split_into_chunks(document["content"])
+        print(
+            document["metadata"]["file_path"],
+            "->",
+            len(chunks),
+            "chunks"
+)
 
         for index, chunk in enumerate(chunks):
 
@@ -79,16 +85,33 @@ def build_vector_store():
         metadata={"hnsw:space": "cosine"}
     )
 
-    # Store chunks and embeddings
+    # Remove outdated chunks from previous indexing
+    existing_data = collection.get()
+
+    existing_ids = set(existing_data["ids"])
+    new_ids = set(all_ids)
+
+    stale_ids = existing_ids - new_ids
+
+    if stale_ids:
+       collection.delete(ids=list(stale_ids))
+       print("Removed stale chunks:", len(stale_ids))
+
+# Store updated chunks and embeddings
     collection.upsert(
-        ids=all_ids,
-        documents=all_chunks,
-        metadatas=all_metadata,
-        embeddings=embeddings
-    )
+    ids=all_ids,
+    documents=all_chunks,
+    metadatas=all_metadata,
+    embeddings=embeddings
+)
+
+    print("Current indexed chunks:", collection.count())
 
     print("\nKnowledge base successfully indexed!")
     print("Stored chunks:", collection.count())
     print("Database location:", CHROMA_DIR)
 
     return collection
+
+if __name__ == "__main__":
+    build_vector_store()

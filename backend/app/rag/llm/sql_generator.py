@@ -4,7 +4,7 @@ from app.rag.llm.prompt_builder import build_sql_prompt
 from app.rag.llm.groq_client import generate_response
 
 
-def generate_sql(question: str, top_k: int = 5):
+def generate_sql(question: str, top_k: int = 8):
     """
     Generate SQL using RAG-retrieved knowledge and Groq.
     """

@@ -1,0 +1,797 @@
+{
+    "analysis_type": "Question-Level Retrieval Error Analysis",
+    "input_file": "C:\\Users\\yashs\\OneDrive\\Desktop\\AI_Powered_Data_analysis_assistant\\evaluation\\results\\retrieval_evaluation_results.json",
+    "summary": {
+        "total_questions": 24,
+        "failed_questions": 0,
+        "correct_questions": 10,
+        "retrieval_miss_questions": 0,
+        "ranking_error_questions": 14,
+        "mixed_error_questions": 0,
+        "total_missing_relevant_sources": 0,
+        "total_relevant_sources_ranked_outside_top3": 19,
+        "total_noise_sources_in_top3": 25,
+        "difficulty_analysis": {
+            "easy": {
+                "correct": 6,
+                "ranking_error": 2
+            },
+            "medium": {
+                "correct": 3,
+                "ranking_error": 5
+            },
+            "hard": {
+                "ranking_error": 7,
+                "correct": 1
+            }
+        }
+    },
+    "question_analysis": [
+        {
+            "question": "What columns are available in the customers table?",
+            "difficulty": "easy",
+            "error_type": "correct",
+            "relevant_sources": [
+                "database_schema.md"
+            ],
+            "candidate_sources": [
+                "business_metrics.md",
+                "business_rules.md",
+                "database_schema.md",
+                "question_sql_example.md",
+                "table_relationships.md"
+            ],
+            "top3_sources": [
+                "database_schema.md",
+                "question_sql_example.md",
+                "table_relationships.md"
+            ],
+            "correctly_retrieved": [
+                "database_schema.md"
+            ],
+            "retrieval_misses": [],
+            "ranking_errors": [],
+            "noise_sources": [
+                "question_sql_example.md",
+                "table_relationships.md"
+            ]
+        },
+        {
+            "question": "What information is stored in the products table?",
+            "difficulty": "easy",
+            "error_type": "correct",
+            "relevant_sources": [
+                "database_schema.md"
+            ],
+            "candidate_sources": [
+                "business_metrics.md",
+                "business_rules.md",
+                "database_schema.md",
+                "question_sql_example.md",
+                "table_relationships.md"
+            ],
+            "top3_sources": [
+                "database_schema.md",
+                "question_sql_example.md",
+                "table_relationships.md"
+            ],
+            "correctly_retrieved": [
+                "database_schema.md"
+            ],
+            "retrieval_misses": [],
+            "ranking_errors": [],
+            "noise_sources": [
+                "question_sql_example.md",
+                "table_relationships.md"
+            ]
+        },
+        {
+            "question": "What are the possible statuses of an order?",
+            "difficulty": "easy",
+            "error_type": "ranking_error",
+            "relevant_sources": [
+                "business_rules.md",
+                "database_schema.md"
+            ],
+            "candidate_sources": [
+                "business_metrics.md",
+                "business_rules.md",
+                "database_schema.md",
+                "question_sql_example.md",
+                "table_relationships.md"
+            ],
+            "top3_sources": [
+                "business_metrics.md",
+                "database_schema.md",
+                "question_sql_example.md"
+            ],
+            "correctly_retrieved": [
+                "database_schema.md"
+            ],
+            "retrieval_misses": [],
+            "ranking_errors": [
+                "business_rules.md"
+            ],
+            "noise_sources": [
+                "business_metrics.md",
+                "question_sql_example.md"
+            ]
+        },
+        {
+            "question": "What payment methods are recorded in the database?",
+            "difficulty": "easy",
+            "error_type": "correct",
+            "relevant_sources": [
+                "database_schema.md"
+            ],
+            "candidate_sources": [
+                "business_metrics.md",
+                "business_rules.md",
+                "database_schema.md",
+                "question_sql_example.md",
+                "table_relationships.md"
+            ],
+            "top3_sources": [
+                "business_metrics.md",
+                "database_schema.md",
+                "question_sql_example.md"
+            ],
+            "correctly_retrieved": [
+                "database_schema.md"
+            ],
+            "retrieval_misses": [],
+            "ranking_errors": [],
+            "noise_sources": [
+                "business_metrics.md",
+                "question_sql_example.md"
+            ]
+        },
+        {
+            "question": "How can I calculate the total number of customers?",
+            "difficulty": "easy",
+            "error_type": "correct",
+            "relevant_sources": [
+                "business_metrics.md",
+                "database_schema.md",
+                "question_sql_example.md"
+            ],
+            "candidate_sources": [
+                "business_metrics.md",
+                "business_rules.md",
+                "database_schema.md",
+                "question_sql_example.md",
+                "table_relationships.md"
+            ],
+            "top3_sources": [
+                "business_metrics.md",
+                "database_schema.md",
+                "question_sql_example.md"
+            ],
+            "correctly_retrieved": [
+                "business_metrics.md",
+                "database_schema.md",
+                "question_sql_example.md"
+            ],
+            "retrieval_misses": [],
+            "ranking_errors": [],
+            "noise_sources": []
+        },
+        {
+            "question": "How can I find the average price of all products?",
+            "difficulty": "easy",
+            "error_type": "ranking_error",
+            "relevant_sources": [
+                "database_schema.md",
+                "question_sql_example.md"
+            ],
+            "candidate_sources": [
+                "business_metrics.md",
+                "business_rules.md",
+                "database_schema.md",
+                "question_sql_example.md",
+                "table_relationships.md"
+            ],
+            "top3_sources": [
+                "business_metrics.md",
+                "business_rules.md",
+                "question_sql_example.md"
+            ],
+            "correctly_retrieved": [
+                "question_sql_example.md"
+            ],
+            "retrieval_misses": [],
+            "ranking_errors": [
+                "database_schema.md"
+            ],
+            "noise_sources": [
+                "business_metrics.md",
+                "business_rules.md"
+            ]
+        },
+        {
+            "question": "What is the relationship between categories and products?",
+            "difficulty": "easy",
+            "error_type": "correct",
+            "relevant_sources": [
+                "database_schema.md",
+                "table_relationships.md"
+            ],
+            "candidate_sources": [
+                "business_metrics.md",
+                "business_rules.md",
+                "database_schema.md",
+                "question_sql_example.md",
+                "table_relationships.md"
+            ],
+            "top3_sources": [
+                "database_schema.md",
+                "question_sql_example.md",
+                "table_relationships.md"
+            ],
+            "correctly_retrieved": [
+                "database_schema.md",
+                "table_relationships.md"
+            ],
+            "retrieval_misses": [],
+            "ranking_errors": [],
+            "noise_sources": [
+                "question_sql_example.md"
+            ]
+        },
+        {
+            "question": "Which column stores the quantity of a purchased product?",
+            "difficulty": "easy",
+            "error_type": "correct",
+            "relevant_sources": [
+                "database_schema.md"
+            ],
+            "candidate_sources": [
+                "business_metrics.md",
+                "business_rules.md",
+                "database_schema.md",
+                "question_sql_example.md",
+                "table_relationships.md"
+            ],
+            "top3_sources": [
+                "business_metrics.md",
+                "database_schema.md",
+                "question_sql_example.md"
+            ],
+            "correctly_retrieved": [
+                "database_schema.md"
+            ],
+            "retrieval_misses": [],
+            "ranking_errors": [],
+            "noise_sources": [
+                "business_metrics.md",
+                "question_sql_example.md"
+            ]
+        },
+        {
+            "question": "How can I calculate total revenue?",
+            "difficulty": "medium",
+            "error_type": "correct",
+            "relevant_sources": [
+                "business_metrics.md",
+                "business_rules.md",
+                "question_sql_example.md"
+            ],
+            "candidate_sources": [
+                "business_metrics.md",
+                "business_rules.md",
+                "database_schema.md",
+                "question_sql_example.md",
+                "table_relationships.md"
+            ],
+            "top3_sources": [
+                "business_metrics.md",
+                "business_rules.md",
+                "question_sql_example.md"
+            ],
+            "correctly_retrieved": [
+                "business_metrics.md",
+                "business_rules.md",
+                "question_sql_example.md"
+            ],
+            "retrieval_misses": [],
+            "ranking_errors": [],
+            "noise_sources": []
+        },
+        {
+            "question": "Which tables are connected to the orders table?",
+            "difficulty": "medium",
+            "error_type": "correct",
+            "relevant_sources": [
+                "database_schema.md",
+                "table_relationships.md"
+            ],
+            "candidate_sources": [
+                "business_metrics.md",
+                "business_rules.md",
+                "database_schema.md",
+                "question_sql_example.md",
+                "table_relationships.md"
+            ],
+            "top3_sources": [
+                "database_schema.md",
+                "question_sql_example.md",
+                "table_relationships.md"
+            ],
+            "correctly_retrieved": [
+                "database_schema.md",
+                "table_relationships.md"
+            ],
+            "retrieval_misses": [],
+            "ranking_errors": [],
+            "noise_sources": [
+                "question_sql_example.md"
+            ]
+        },
+        {
+            "question": "How can I find the top-selling products?",
+            "difficulty": "medium",
+            "error_type": "ranking_error",
+            "relevant_sources": [
+                "business_metrics.md",
+                "database_schema.md",
+                "question_sql_example.md",
+                "table_relationships.md"
+            ],
+            "candidate_sources": [
+                "business_metrics.md",
+                "business_rules.md",
+                "database_schema.md",
+                "question_sql_example.md",
+                "table_relationships.md"
+            ],
+            "top3_sources": [
+                "business_metrics.md",
+                "business_rules.md",
+                "question_sql_example.md"
+            ],
+            "correctly_retrieved": [
+                "business_metrics.md",
+                "question_sql_example.md"
+            ],
+            "retrieval_misses": [],
+            "ranking_errors": [
+                "database_schema.md",
+                "table_relationships.md"
+            ],
+            "noise_sources": [
+                "business_rules.md"
+            ]
+        },
+        {
+            "question": "How should cancelled orders be handled when calculating revenue?",
+            "difficulty": "medium",
+            "error_type": "ranking_error",
+            "relevant_sources": [
+                "business_metrics.md",
+                "business_rules.md",
+                "database_schema.md"
+            ],
+            "candidate_sources": [
+                "business_metrics.md",
+                "business_rules.md",
+                "database_schema.md",
+                "question_sql_example.md",
+                "table_relationships.md"
+            ],
+            "top3_sources": [
+                "business_metrics.md",
+                "business_rules.md",
+                "question_sql_example.md"
+            ],
+            "correctly_retrieved": [
+                "business_metrics.md",
+                "business_rules.md"
+            ],
+            "retrieval_misses": [],
+            "ranking_errors": [
+                "database_schema.md"
+            ],
+            "noise_sources": [
+                "question_sql_example.md"
+            ]
+        },
+        {
+            "question": "How many customers are there in each city?",
+            "difficulty": "medium",
+            "error_type": "correct",
+            "relevant_sources": [
+                "database_schema.md",
+                "question_sql_example.md"
+            ],
+            "candidate_sources": [
+                "business_metrics.md",
+                "business_rules.md",
+                "database_schema.md",
+                "question_sql_example.md",
+                "table_relationships.md"
+            ],
+            "top3_sources": [
+                "business_metrics.md",
+                "database_schema.md",
+                "question_sql_example.md"
+            ],
+            "correctly_retrieved": [
+                "database_schema.md",
+                "question_sql_example.md"
+            ],
+            "retrieval_misses": [],
+            "ranking_errors": [],
+            "noise_sources": [
+                "business_metrics.md"
+            ]
+        },
+        {
+            "question": "How can I calculate revenue generated by each product category?",
+            "difficulty": "medium",
+            "error_type": "ranking_error",
+            "relevant_sources": [
+                "business_metrics.md",
+                "database_schema.md",
+                "question_sql_example.md",
+                "table_relationships.md"
+            ],
+            "candidate_sources": [
+                "business_metrics.md",
+                "business_rules.md",
+                "database_schema.md",
+                "question_sql_example.md",
+                "table_relationships.md"
+            ],
+            "top3_sources": [
+                "business_metrics.md",
+                "business_rules.md",
+                "question_sql_example.md"
+            ],
+            "correctly_retrieved": [
+                "business_metrics.md",
+                "question_sql_example.md"
+            ],
+            "retrieval_misses": [],
+            "ranking_errors": [
+                "database_schema.md",
+                "table_relationships.md"
+            ],
+            "noise_sources": [
+                "business_rules.md"
+            ]
+        },
+        {
+            "question": "How can I calculate the total number of orders placed by each customer?",
+            "difficulty": "medium",
+            "error_type": "ranking_error",
+            "relevant_sources": [
+                "database_schema.md",
+                "question_sql_example.md",
+                "table_relationships.md"
+            ],
+            "candidate_sources": [
+                "business_metrics.md",
+                "business_rules.md",
+                "database_schema.md",
+                "question_sql_example.md",
+                "table_relationships.md"
+            ],
+            "top3_sources": [
+                "business_metrics.md",
+                "question_sql_example.md",
+                "table_relationships.md"
+            ],
+            "correctly_retrieved": [
+                "question_sql_example.md",
+                "table_relationships.md"
+            ],
+            "retrieval_misses": [],
+            "ranking_errors": [
+                "database_schema.md"
+            ],
+            "noise_sources": [
+                "business_metrics.md"
+            ]
+        },
+        {
+            "question": "How do I calculate the percentage of cancelled orders?",
+            "difficulty": "medium",
+            "error_type": "ranking_error",
+            "relevant_sources": [
+                "business_metrics.md",
+                "business_rules.md",
+                "database_schema.md"
+            ],
+            "candidate_sources": [
+                "business_metrics.md",
+                "business_rules.md",
+                "database_schema.md",
+                "question_sql_example.md",
+                "table_relationships.md"
+            ],
+            "top3_sources": [
+                "business_metrics.md",
+                "business_rules.md",
+                "question_sql_example.md"
+            ],
+            "correctly_retrieved": [
+                "business_metrics.md",
+                "business_rules.md"
+            ],
+            "retrieval_misses": [],
+            "ranking_errors": [
+                "database_schema.md"
+            ],
+            "noise_sources": [
+                "question_sql_example.md"
+            ]
+        },
+        {
+            "question": "What is the difference between completed-order revenue and collected revenue?",
+            "difficulty": "hard",
+            "error_type": "ranking_error",
+            "relevant_sources": [
+                "business_metrics.md",
+                "business_rules.md",
+                "database_schema.md"
+            ],
+            "candidate_sources": [
+                "business_metrics.md",
+                "business_rules.md",
+                "database_schema.md",
+                "question_sql_example.md",
+                "table_relationships.md"
+            ],
+            "top3_sources": [
+                "business_metrics.md",
+                "business_rules.md",
+                "question_sql_example.md"
+            ],
+            "correctly_retrieved": [
+                "business_metrics.md",
+                "business_rules.md"
+            ],
+            "retrieval_misses": [],
+            "ranking_errors": [
+                "database_schema.md"
+            ],
+            "noise_sources": [
+                "question_sql_example.md"
+            ]
+        },
+        {
+            "question": "How can I calculate collected revenue using only successful payments?",
+            "difficulty": "hard",
+            "error_type": "ranking_error",
+            "relevant_sources": [
+                "business_metrics.md",
+                "business_rules.md",
+                "database_schema.md",
+                "question_sql_example.md",
+                "table_relationships.md"
+            ],
+            "candidate_sources": [
+                "business_metrics.md",
+                "business_rules.md",
+                "database_schema.md",
+                "question_sql_example.md",
+                "table_relationships.md"
+            ],
+            "top3_sources": [
+                "business_metrics.md",
+                "business_rules.md",
+                "question_sql_example.md"
+            ],
+            "correctly_retrieved": [
+                "business_metrics.md",
+                "business_rules.md",
+                "question_sql_example.md"
+            ],
+            "retrieval_misses": [],
+            "ranking_errors": [
+                "database_schema.md",
+                "table_relationships.md"
+            ],
+            "noise_sources": []
+        },
+        {
+            "question": "Which products have never been ordered?",
+            "difficulty": "hard",
+            "error_type": "ranking_error",
+            "relevant_sources": [
+                "database_schema.md",
+                "question_sql_example.md",
+                "table_relationships.md"
+            ],
+            "candidate_sources": [
+                "business_metrics.md",
+                "business_rules.md",
+                "database_schema.md",
+                "question_sql_example.md",
+                "table_relationships.md"
+            ],
+            "top3_sources": [
+                "business_rules.md",
+                "database_schema.md",
+                "question_sql_example.md"
+            ],
+            "correctly_retrieved": [
+                "database_schema.md",
+                "question_sql_example.md"
+            ],
+            "retrieval_misses": [],
+            "ranking_errors": [
+                "table_relationships.md"
+            ],
+            "noise_sources": [
+                "business_rules.md"
+            ]
+        },
+        {
+            "question": "How can I identify customers who have never placed an order?",
+            "difficulty": "hard",
+            "error_type": "ranking_error",
+            "relevant_sources": [
+                "database_schema.md",
+                "question_sql_example.md",
+                "table_relationships.md"
+            ],
+            "candidate_sources": [
+                "business_metrics.md",
+                "business_rules.md",
+                "database_schema.md",
+                "question_sql_example.md",
+                "table_relationships.md"
+            ],
+            "top3_sources": [
+                "business_metrics.md",
+                "question_sql_example.md",
+                "table_relationships.md"
+            ],
+            "correctly_retrieved": [
+                "question_sql_example.md",
+                "table_relationships.md"
+            ],
+            "retrieval_misses": [],
+            "ranking_errors": [
+                "database_schema.md"
+            ],
+            "noise_sources": [
+                "business_metrics.md"
+            ]
+        },
+        {
+            "question": "How can I find the product that generated the highest historical sales revenue?",
+            "difficulty": "hard",
+            "error_type": "ranking_error",
+            "relevant_sources": [
+                "business_metrics.md",
+                "business_rules.md",
+                "database_schema.md",
+                "question_sql_example.md",
+                "table_relationships.md"
+            ],
+            "candidate_sources": [
+                "business_metrics.md",
+                "business_rules.md",
+                "database_schema.md",
+                "question_sql_example.md",
+                "table_relationships.md"
+            ],
+            "top3_sources": [
+                "business_metrics.md",
+                "business_rules.md",
+                "question_sql_example.md"
+            ],
+            "correctly_retrieved": [
+                "business_metrics.md",
+                "business_rules.md",
+                "question_sql_example.md"
+            ],
+            "retrieval_misses": [],
+            "ranking_errors": [
+                "database_schema.md",
+                "table_relationships.md"
+            ],
+            "noise_sources": []
+        },
+        {
+            "question": "How can I calculate revenue by payment method without double-counting payments or order items?",
+            "difficulty": "hard",
+            "error_type": "ranking_error",
+            "relevant_sources": [
+                "business_metrics.md",
+                "business_rules.md",
+                "database_schema.md",
+                "table_relationships.md"
+            ],
+            "candidate_sources": [
+                "business_metrics.md",
+                "business_rules.md",
+                "database_schema.md",
+                "question_sql_example.md",
+                "table_relationships.md"
+            ],
+            "top3_sources": [
+                "business_metrics.md",
+                "business_rules.md",
+                "question_sql_example.md"
+            ],
+            "correctly_retrieved": [
+                "business_metrics.md",
+                "business_rules.md"
+            ],
+            "retrieval_misses": [],
+            "ranking_errors": [
+                "database_schema.md",
+                "table_relationships.md"
+            ],
+            "noise_sources": [
+                "question_sql_example.md"
+            ]
+        },
+        {
+            "question": "How can I find cities having more than one registered customer?",
+            "difficulty": "hard",
+            "error_type": "correct",
+            "relevant_sources": [
+                "database_schema.md",
+                "question_sql_example.md"
+            ],
+            "candidate_sources": [
+                "business_metrics.md",
+                "business_rules.md",
+                "database_schema.md",
+                "question_sql_example.md",
+                "table_relationships.md"
+            ],
+            "top3_sources": [
+                "business_metrics.md",
+                "database_schema.md",
+                "question_sql_example.md"
+            ],
+            "correctly_retrieved": [
+                "database_schema.md",
+                "question_sql_example.md"
+            ],
+            "retrieval_misses": [],
+            "ranking_errors": [],
+            "noise_sources": [
+                "business_metrics.md"
+            ]
+        },
+        {
+            "question": "How should historical product prices be used when calculating sales from past orders?",
+            "difficulty": "hard",
+            "error_type": "ranking_error",
+            "relevant_sources": [
+                "business_metrics.md",
+                "business_rules.md",
+                "database_schema.md",
+                "question_sql_example.md"
+            ],
+            "candidate_sources": [
+                "business_metrics.md",
+                "business_rules.md",
+                "database_schema.md",
+                "question_sql_example.md",
+                "table_relationships.md"
+            ],
+            "top3_sources": [
+                "business_metrics.md",
+                "business_rules.md",
+                "database_schema.md"
+            ],
+            "correctly_retrieved": [
+                "business_metrics.md",
+                "business_rules.md",
+                "database_schema.md"
+            ],
+            "retrieval_misses": [],
+            "ranking_errors": [
+                "question_sql_example.md"
+            ],
+            "noise_sources": []
+        }
+    ]
+}
