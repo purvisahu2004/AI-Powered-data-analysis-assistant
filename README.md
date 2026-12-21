@@ -121,228 +121,99 @@ Evaluate SQL generation, execution, semantic correctness, and RAG retrieval qual
 ---
 
 ## 📊 Evaluation Framework
+1. RAG Retrieval Evaluation
+Benchmark: 24 manually labelled business questions (8 Easy, 8 Medium, 8 Hard). Metrics: Hit Rate@3, Precision@3, Recall@3, MRR@3.
 
-Nexa includes a custom evaluation framework to assess the quality of its Retrieval-Augmented Generation (RAG) retrieval and SQL generation pipeline.
+### Chunking improvement (measured):
 
-### Chunking Improvement: Actual Measured Results
+Metric	Original	Improved
+Hit Rate@3	100%	100%
+Precision@3	62.50%	63.89%
+Recall@3	75.49%	76.18%
+MRR@3	91.67%	93.75%
+Indexed Chunks	15	13
+Cross-encoder reranking (historical benchmark):
 
-| Metric | Original Chunking | Improved Chunking |
-|---|---:|---:|
-| Hit Rate@3 | 100% | 100% |
-| Precision@3 | 62.50% | 63.89% |
-| Recall@3 | 75.49% | 76.18% |
-| MRR@3 | 91.67% | 93.75% |
-| Indexed Chunks | 15 | 13 |
+### Metric	Before	After
+Hit Rate@3	100%	100%
+Precision@3	63.89%	65.28%
+Recall@3	76.18%	76.87%
+MRR@3	93.75%	100%
+Note: The cross-encoder is currently disabled in the runtime pipeline as part of memory optimization. These are historical results, not the deployed configuration.
 
-### 1. RAG Retrieval Evaluation
+### Top-K retrieval experiment:
 
-A benchmark of **24 manually labelled business questions** was created to evaluate retrieval performance across three difficulty levels:
+Metric	Recall
+Recall@3	67.57%
+Recall@10	98.13%
+Recall@20	100%
+Difficulty	Recall@3	Recall@10	Recall@20
+Easy	95.83%	100%	100%
+Medium	53.12%	96.88%	100%
+Hard	53.75%	97.50%	100%
+Note: The knowledge base contains 13 chunks from five source documents, so Recall@20 effectively measures retrieval of the entire collection.
 
-- Easy: 8 questions
-- Medium: 8 questions
-- Hard: 8 questions
+### Question-level error analysis:
 
-The benchmark evaluates retrieval using Hit Rate@3, Precision@3, Recall@3, and Mean Reciprocal Rank (MRR@3).
-
-#### Before and After Cross-Encoder Reranking
-
-| Metric | Before Reranking | After Reranking |
-|---|---:|---:|
-| Hit Rate@3 | 100% | 100% |
-| Precision@3 | 63.89% | 65.28% |
-| Recall@3 | 76.18% | 76.87% |
-| MRR@3 | 93.75% | 100% |
-
-**Key observations:**
-
-- Cross-encoder reranking improved Precision@3 and Recall@3.
-- MRR@3 improved from 93.75% to 100%, indicating better ranking of the first relevant source.
-- Hit Rate@3 remained at 100%.
-
-*Note: These are results from the earlier reranking evaluation. The cross-encoder is currently disabled in the runtime retrieval pipeline as part of memory optimization. These historical benchmark results should not be interpreted as the performance of the currently deployed retrieval configuration.*
-
-#### Top-K Retrieval Experiment
-
-An additional experiment evaluated how increasing the number of retrieved candidate chunks affects source-level recall.
-
-| Metric | Recall |
-|---|---:|
-| Recall@3 | 67.57% |
-| Recall@10 | 98.13% |
-| Recall@20 | 100% |
-
-**Difficulty-wise Recall**
-
-| Difficulty | Recall@3 | Recall@10 | Recall@20 |
-|---|---:|---:|---:|
-| Easy | 95.83% | 100% | 100% |
-| Medium | 53.12% | 96.88% | 100% |
-| Hard | 53.75% | 97.50% | 100% |
-
-**Key observations:**
-
-- Increasing candidate retrieval from 3 to 10 substantially improved recall.
-- Medium and hard questions benefited most from retrieving additional candidates.
-- Recall@20 reached 100% across all difficulty levels.
-
-*Note: The knowledge base currently contains 13 chunks from five source documents. Therefore, Recall@20 effectively measures retrieval of the entire available collection.*
-
-#### Question-Level Retrieval Error Analysis
-
-| Classification | Number of Questions |
-|---|---:|
-| Correct Retrieval | 10 |
-| Ranking Errors | 14 |
-| Retrieval Misses | 0 |
-| Mixed Errors | 0 |
-
-The analysis identified relevant sources ranked outside the final top 3 as the main retrieval issue.
-
-*Note: Candidate retrieval for this analysis included all 13 indexed chunks. Therefore, zero retrieval misses applies to this full-collection analysis and does not establish that a limited candidate search never misses a relevant source.*
+Classification	Questions
+Correct Retrieval	10
+Ranking Errors	14
+Retrieval Misses	0
+Mixed Errors	0
+The main retrieval issue is relevant sources ranked outside the final top 3, not missed sources.
 
 ### 2. SQL Evaluation
+Benchmark: 10 business questions.
 
-A benchmark of 10 business questions evaluates:
+### Metric	Result
+SQL Generation Success Rate	90%
+SQL Execution Success Rate	90%
+SQL Semantic Accuracy	100%
+Note: Semantic accuracy was 100% among the nine successfully completed comparisons. One test did not complete. The benchmark is small and does not guarantee production performance.
 
-- SQL generation success rate
-- SQL execution success rate
-- SQL semantic accuracy
+### 3. Summary
+The evaluation identified ranking issues, measured reranking impact, and quantified how candidate count affects recall. Results show measurable improvements on the current benchmark while highlighting the need for a larger knowledge base and more diverse questions.
 
-Latest completed evaluation report:
+### Memory Optimization & Deployment
+The backend was profiled to find memory-intensive components and reduce unnecessary consumption.
 
-| Metric | Result |
-|---|---:|
-| SQL Generation Success Rate | 90% |
-| SQL Execution Success Rate | 90% |
-| SQL Semantic Accuracy | 100% |
+### Optimizations Implemented
+Lazy loading of the embedding model — SentenceTransformer is imported inside the initialization function; BGE loads only on the first retrieval request, with a thread lock.
 
-**Note:** Semantic accuracy was 100% among the nine successfully completed reference comparisons. One test did not complete successfully. The benchmark is relatively small, and these results should not be interpreted as a guarantee of production performance.
+Lazy ChromaDB initialization — collection initialization moved into get_collection(); no eager startup initialization.
 
-### 3. Evaluation Summary
+Cross-encoder reranking disabled — the second transformer model is not loaded at runtime; the implementation is preserved in commented code.
 
-The evaluation framework helped identify retrieval ranking issues, measure the impact of cross-encoder reranking, and understand how candidate retrieval size affects recall.
+SQLAlchemy pool tuning — pool_size=2, max_overflow=0, pool_timeout=30, pool_recycle=1800, pool_pre_ping=True, echo=False.
 
-The results demonstrate measurable improvements in retrieval ranking and coverage on the current benchmark while highlighting opportunities for further evaluation with a larger knowledge base and more diverse business questions.
+Lazy Groq client initialization — client created only on the first LLM request, thread-safe.
 
----
+Dependency cleanup — removed unused backend packages; frontend and backend requirements are separated; pip install --no-cache-dir in the Docker build.
 
-## ⚡ Memory Optimization and Backend Performance
-
-During deployment preparation, the backend was profiled to identify memory-intensive components and reduce unnecessary resource consumption.
-
-The initial measurements showed that loading embedding and retrieval dependencies at application startup consumed significant memory.
-
-The following optimizations were implemented.
-
-### 1. Lazy Loading of the Embedding Model
-
-- Moved the `SentenceTransformer` import inside the embedding model initialization function.
-- The BGE embedding model is loaded only when the first retrieval request requires it.
-- Added a thread lock to prevent multiple simultaneous model initializations.
-- The existing BGE embedding model was retained to preserve the retrieval approach.
-
-### 2. Lazy Initialization of ChromaDB
-
-- Moved ChromaDB initialization into a dedicated `get_collection()` function.
-- ChromaDB is initialized only when a retrieval request needs the knowledge collection.
-- Added a thread lock to avoid duplicate initialization.
-- Removed unnecessary eager initialization during backend startup.
-
-### 3. Cross-Encoder Reranking Disabled
-
-- Temporarily disabled cross-encoder model loading and reranking in the runtime pipeline.
-- Preserved the previous reranking implementation in commented code for future use.
-- The retrieval pipeline currently uses the top candidate documents directly.
-- This avoids loading a second transformer model during normal query processing.
-
-### 4. SQLAlchemy Connection Pool Optimization
-
-Updated the SQLAlchemy connection pools for both business and query-history database connections.
-
-| Setting | Configuration |
-|---|---:|
-| `pool_size` | 2 |
-| `max_overflow` | 0 |
-| `pool_timeout` | 30 seconds |
-| `pool_recycle` | 1800 seconds |
-| `pool_pre_ping` | True |
-| `echo` | False |
-
-This limits the number of pooled database connections and disables unnecessary SQL statement logging.
-
-### 5. Lazy Groq Client Initialization
-
-- The Groq client is initialized only when an LLM request is made.
-- Added thread-safe initialization.
-- Avoids unnecessary client initialization during backend startup.
-
-### 6. Backend Dependency Optimization
-
-- Removed unused backend dependencies, including frontend-only and unnecessary packages.
-- Kept frontend dependencies separate from backend requirements.
-- Used `pip install --no-cache-dir` in the Docker backend build configuration to avoid retaining pip's download cache in the image.
-
-### Memory Benchmark: Before and After Optimization
-
-The following measurements were collected during local Windows testing.
-
-#### A. Initial Memory Measurements
-
-| Measurement | RAM |
-|---|---:|
-| Base Python process | 16.87 MB |
-| After importing FastAPI | 41.46 MB |
-| After importing SQLAlchemy | 56.29 MB |
-| After importing ChromaDB | 88.34 MB |
-| After importing Sentence Transformers | 423.35 MB |
-| BGE model loaded in isolated process | 543.57 MB |
-| BGE retrieval process | 584.54 MB |
-| Backend worker before lazy-loading changes | 450.56 MB |
-
-#### B. Memory After Optimization
-
-| Measurement | RAM |
-|---|---:|
-| Backend startup after lazy-loading changes | 442.58 MB |
-| Backend worker in a later fresh-process test | 441.93 MB |
-| Backend worker in a separate post-query test | 410.82 MB |
-| Backend peak during a real query | **602 MB** |
-
-#### C. Overall Comparison
-
-| Metric | Initial Backend Startup | Optimized Backend Startup |
-|---|---:|---:|
-| Memory Usage | 450.56 MB | 442.58 MB |
-
-**Measured startup difference:**
-
-- Initial startup: 450.56 MB
-- Optimized startup: 442.58 MB
-- Difference: 7.98 MB
-- Approximate reduction: 1.77%
-
-**Final real-query observation:**
-
-The backend reached **602 MB during a real query**, despite the startup optimizations.
-
-The startup and peak measurements are separate observations from local tests, and the post-query measurement of 410.82 MB came from another run. They should not be treated as a single controlled before-and-after experiment.
+### Memory Measurements (local Windows)
+Measurement	RAM
+Base Python process	16.87 MB
+After importing FastAPI	41.46 MB
+After importing SQLAlchemy	56.29 MB
+After importing ChromaDB	88.34 MB
+After importing Sentence Transformers	423.35 MB
+BGE model loaded (isolated)	543.57 MB
+Backend worker before lazy loading	450.56 MB
+Backend startup after lazy loading	442.58 MB
+Backend peak during a real query	602 MB
+Startup difference: 450.56 MB → 442.58 MB (~1.77% reduction).
 
 ### Deployment Implications
+The real-query peak of 602 MB exceeds the 512 MB Render limit tested.
 
-The memory optimization work reduced unnecessary eager initialization and disabled the cross-encoder in the runtime pipeline.
+The backend is not compatible with a 512 MB instance in its current form.
 
-However, the real-query peak of 602 MB exceeded the 512 MB memory limit of the Render instance originally tested.
+Startup memory alone is insufficient to judge deployment compatibility.
 
-Therefore:
+Further profiling is required; a hosting environment with more memory (e.g., Google Cloud Run with appropriate allocation) is being considered.
 
-- The current backend cannot be considered compatible with a 512 MB hosting instance.
-- Startup memory alone is not sufficient to determine deployment compatibility.
-- Further profiling and optimization are required.
-- A hosting environment with more memory, such as Google Cloud Run with an appropriately configured memory allocation, is being considered.
+All memory figures are local Windows process measurements. Linux container consumption may differ.
 
-*All memory figures above are local Windows process measurements. Actual Linux container memory consumption may differ.*
-
----
 
 ## 📁 Project Structure
 
