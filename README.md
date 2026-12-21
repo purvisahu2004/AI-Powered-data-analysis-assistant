@@ -1,307 +1,184 @@
-# AI-Powered-data-analysis-assistant
-Developed a text to sql rag based system that takes input in natural language and automatically query the database, fetch result and generate output .
-# ✨ Nexa – AI Data Intelligence Assistant
+### Nexa – AI Data Intelligence Assistant
+Intelligence that speaks your data.
 
-### Intelligence that speaks your data.
+Nexa is a conversational data analysis assistant that lets users query relational business databases in natural language. It uses RAG to retrieve schema and business context, an LLM to generate SQL, SQL validation for safety, and MySQL to return real results — then explains the output in plain language.
 
-Nexa is an AI-powered Conversational Data Analysis Assistant that allows users to interact with relational business databases using natural language instead of writing SQL queries manually.
+Problem Statement
+Business data lives in relational databases, but extracting insights requires SQL knowledge, schema understanding, and query expertise. Non-technical users struggle with questions like:
 
-Powered by Retrieval-Augmented Generation (RAG), Large Language Models (LLMs), and SQL validation, Nexa converts business questions into SQL queries, executes them against a MySQL database, and provides clear, human-readable insights based on actual database results.
+Which are our top five selling products?
 
----
+What is the total revenue from completed orders?
 
-## 🚀 Problem Statement
+Which products have never been ordered?
 
-Businesses collect large amounts of data in relational databases. However, extracting useful insights often requires knowledge of SQL, database schemas, table relationships, and complex queries.
+What percentage of orders have been cancelled?
 
-Business users and non-technical teams may struggle to answer simple questions such as:
+Nexa lets users ask these questions in everyday language and receive insights directly from the database — no SQL required.
 
-- Which are our top five selling products?
-- What is the total revenue from completed orders?
-- Which cities have the highest number of customers?
-- Which products have never been ordered?
-- What percentage of orders have been cancelled?
-
-Traditionally, answering these questions requires SQL expertise or assistance from a technical team.
-
-**Nexa addresses this problem by allowing users to ask questions in everyday language and receive insights directly from their business database.**
-
-The system uses RAG to retrieve relevant database knowledge, an LLM to generate SQL, SQL validation to enforce query restrictions, and MySQL to retrieve actual business records.
-
-The goal is to make business data more accessible, understandable, and easier to analyze.
-
----
-
-## 🏗️ System Architecture
+### Architecture
+🏗️ System Architecture
 
 The following diagram illustrates the complete workflow of Nexa.
 
-```mermaid
 flowchart TD
-    A["User asks a question<br/>in natural language"] --> B["FastAPI Backend"]
+    A["User asks a question in natural language"] --> B["FastAPI Backend"]
     B --> C["RAG Retriever"]
     C --> D["BGE Embedding Model"]
-    D --> E[("ChromaDB<br/>Knowledge Base")]
+    D --> E[("ChromaDB Knowledge Base")]
     E --> F["Relevant Knowledge Chunks"]
     F --> G["Prompt Builder"]
-    G --> H["Groq LLM<br/>SQL Generation"]
-    H --> I["SQL Validator<br/>SQLGlot"]
+    G --> H["Groq LLM - SQL Generation"]
+    H --> I["SQL Validator - SQLGlot"]
     I --> J["MySQL Database"]
     J --> K["Query Results"]
-    K --> L["Groq LLM<br/>Answer Generation"]
+    K --> L["Groq LLM - Answer Generation"]
     L --> M["Natural Language Response"]
     M --> N["Streamlit Frontend"]
-    B --> O[("Query History<br/>MySQL")]
-```
+    B --> O[("Query History - MySQL")]
 
-### 🔄 How It Works
+Pipeline: User question → RAG retrieval (schema, relationships, business rules, SQL examples) → prompt construction → LLM generates MySQL SELECT → SQLGlot validates → read-only MySQL execution → LLM explains actual results → response with supporting records and retrieved context.
 
-1. **Natural Language Input:** The user enters a business question through the Nexa interface.
-2. **Knowledge Retrieval:** The RAG retriever searches ChromaDB for relevant database schema information, business rules, table relationships, and SQL examples.
-3. **Prompt Construction:** Retrieved knowledge is combined with the user's question to create a context-aware prompt.
-4. **SQL Generation:** The Groq LLM generates a MySQL SELECT query using the retrieved context.
-5. **SQL Validation:** SQLGlot parses and validates the generated query. Non-SELECT operations are rejected.
-6. **Database Execution:** The validated query executes against the MySQL business database using a read-only database account.
-7. **Answer Generation:** The LLM converts the actual query results into a clear natural-language explanation.
-8. **Result Presentation:** Nexa displays the answer, supporting database records, retrieved knowledge, and query history.
+### Tech Stack
+Technology	Purpose
+Python	Core language
+FastAPI	Backend API
+MySQL	Business database
+SQLAlchemy	DB connectivity and execution
+Groq API	SQL and answer generation
+ChromaDB	Vector database for RAG
+Sentence Transformers	Embedding generation
+BAAI/bge-small-en-v1.5	Embedding model
+SQLGlot	SQL parsing and validation
+Streamlit	Frontend
+Pandas	Data handling and evaluation
+Pydantic Settings	Environment configuration
+Docker	Container deployment config
+Design note: LangChain is not a runtime dependency. The RAG pipeline is implemented directly.
 
----
+Key Features
+Natural Language to SQL — converts business questions into executable MySQL queries.
 
-## 🛠️ Technology Stack
+RAG Retrieval — retrieves schema, relationships, business definitions, and SQL examples before generation.
 
-| Technology | Purpose |
-|---|---|
-| Python | Core programming language |
-| FastAPI | Backend API development |
-| MySQL | Relational business database |
-| SQLAlchemy | Database connectivity and SQL execution |
-| Groq API | LLM-powered SQL and answer generation |
-| ChromaDB | Vector database for knowledge retrieval |
-| Sentence Transformers | Text embedding generation |
-| BAAI/bge-small-en-v1.5 | Embedding model |
-| SQLGlot | SQL parsing and validation |
-| Streamlit | Interactive frontend |
-| Pandas | Data handling and evaluation |
-| Pydantic Settings | Environment configuration |
-| Git & GitHub | Version control |
+SQL Safety Validation — SQLGlot parses generated SQL and rejects non-SELECT operations (DELETE, DROP, UPDATE).
 
-**Additional technologies:** LangChain and Docker are potential future integrations. They should not be considered current runtime dependencies unless added to the implementation.
+Real-Time Insights — executes validated SELECT queries and explains actual database results.
 
----
+Empty-Result Handling — when a query returns zero rows, Nexa explains that result instead of claiming insufficient knowledge.
 
-## 🧠 Key Features
+Retrieved Knowledge Transparency — displays the chunks used to generate SQL.
 
-### 1. Natural Language to SQL
-Convert everyday business questions into executable MySQL queries.
+Query History — stores questions, SQL, answers, status, and errors.
 
-### 2. Retrieval-Augmented Generation (RAG)
-Retrieve relevant schema information, relationships, business definitions, and SQL examples before generating queries.
+Evaluation Framework — benchmarks retrieval and SQL generation quality.
 
-### 3. SQL Safety Validation
-Use SQLGlot to parse generated SQL and reject prohibited operations such as DELETE, DROP, and UPDATE.
+Evaluation
+1. RAG Retrieval Evaluation
+Benchmark: 24 manually labelled business questions (8 Easy, 8 Medium, 8 Hard). Metrics: Hit Rate@3, Precision@3, Recall@3, MRR@3.
 
-### 4. Real-Time Database Insights
-Execute validated SELECT queries against MySQL and generate answers from actual database records.
+Chunking improvement (measured):
 
-### 5. Context-Aware Empty Result Handling
-When a query executes successfully but returns zero rows, Nexa explains the result instead of incorrectly reporting that database knowledge is insufficient.
-
-### 6. Query History
-Store previous questions, generated SQL, answers, execution status, and errors for future reference.
-
-### 7. Retrieved Knowledge Transparency
-Display the knowledge sources and retrieved chunks used to generate SQL, helping users understand the context behind the result.
-
-### 8. SQL and Retrieval Evaluation
-Evaluate SQL generation, execution, semantic correctness, and RAG retrieval quality using benchmark datasets and custom evaluation metrics.
-
----
-## 📊 Evaluation Framework
-
-Nexa includes a custom evaluation framework to assess the quality of its Retrieval-Augmented Generation (RAG) retrieval and SQL generation pipeline.
-### Chunking improvement: actual measured results
-We have these results from our experiments:
-Metric	Original chunking	Improved chunking
+Metric	Original	Improved
 Hit Rate@3	100%	100%
 Precision@3	62.50%	63.89%
 Recall@3	75.49%	76.18%
 MRR@3	91.67%	93.75%
-Indexed chunks	15	13
-### 1. RAG Retrieval Evaluation
+Indexed Chunks	15	13
+Cross-encoder reranking (historical benchmark):
 
-A benchmark of **24 manually labelled business questions** was created to evaluate retrieval performance across three difficulty levels:
+Metric	Before	After
+Hit Rate@3	100%	100%
+Precision@3	63.89%	65.28%
+Recall@3	76.18%	76.87%
+MRR@3	93.75%	100%
+Note: The cross-encoder is currently disabled in the runtime pipeline as part of memory optimization. These are historical results, not the deployed configuration.
 
-- Easy: 8 questions
-- Medium: 8 questions
-- Hard: 8 questions
+Top-K retrieval experiment:
 
-The benchmark evaluates retrieval using Hit Rate@3, Precision@3, Recall@3, and Mean Reciprocal Rank (MRR@3).
+Metric	Recall
+Recall@3	67.57%
+Recall@10	98.13%
+Recall@20	100%
+Difficulty	Recall@3	Recall@10	Recall@20
+Easy	95.83%	100%	100%
+Medium	53.12%	96.88%	100%
+Hard	53.75%	97.50%	100%
+Note: The knowledge base contains 13 chunks from five source documents, so Recall@20 effectively measures retrieval of the entire collection.
 
-#### Before and After Cross-Encoder Reranking
+Question-level error analysis:
 
-| Metric | Before Reranking | After Reranking |
-|---|---:|---:|
-| Hit Rate@3 | 100% | 100% |
-| Precision@3 | 63.89% | 65.28% |
-| Recall@3 | 76.18% | 76.87% |
-| MRR@3 | 93.75% | 100% |
+Classification	Questions
+Correct Retrieval	10
+Ranking Errors	14
+Retrieval Misses	0
+Mixed Errors	0
+The main retrieval issue is relevant sources ranked outside the final top 3, not missed sources.
 
-**Key observations:**
-- Cross-encoder reranking improved Precision@3 and Recall@3.
-- MRR@3 improved from 93.75% to 100%, indicating better ranking of the first relevant source.
-- Hit Rate@3 remained at 100%.
+2. SQL Evaluation
+Benchmark: 10 business questions.
 
-#### Top-K Retrieval Experiment
+Metric	Result
+SQL Generation Success Rate	90%
+SQL Execution Success Rate	90%
+SQL Semantic Accuracy	100%
 
-An additional experiment evaluated how increasing the number of retrieved candidate chunks affects source-level recall.
+3. Summary
+The evaluation identified ranking issues, measured reranking impact, and quantified how candidate count affects recall. Results show measurable improvements on the current benchmark while highlighting the need for a larger knowledge base and more diverse questions.
 
-| Metric | Recall |
-|---|---:|
-| Recall@3 | 67.57% |
-| Recall@10 | 98.13% |
-| Recall@20 | 100% |
+Memory Optimization & Deployment
+The backend was profiled to find memory-intensive components and reduce unnecessary consumption.
 
-**Difficulty-wise Recall**
+Optimizations Implemented
+Lazy loading of the embedding model — SentenceTransformer is imported inside the initialization function; BGE loads only on the first retrieval request, with a thread lock.
 
-| Difficulty | Recall@3 | Recall@10 | Recall@20 |
-|---|---:|---:|---:|
-| Easy | 95.83% | 100% | 100% |
-| Medium | 53.12% | 96.88% | 100% |
-| Hard | 53.75% | 97.50% | 100% |
+Lazy ChromaDB initialization — collection initialization moved into get_collection(); no eager startup initialization.
 
-**Key observations:**
-- Increasing candidate retrieval from 3 to 10 substantially improved recall.
-- Medium and hard questions benefited most from retrieving additional candidates.
-- Recall@20 reached 100% across all difficulty levels.
+Cross-encoder reranking disabled — the second transformer model is not loaded at runtime; the implementation is preserved in commented code.
 
-*Note: The knowledge base currently contains 13 chunks from five source documents. Therefore, Recall@20 effectively measures retrieval of the entire available collection.*
+SQLAlchemy pool tuning — pool_size=2, max_overflow=0, pool_timeout=30, pool_recycle=1800, pool_pre_ping=True, echo=False.
 
-#### Question-Level Retrieval Error Analysis
+Lazy Groq client initialization — client created only on the first LLM request, thread-safe.
 
-The benchmark was also analyzed to identify ranking problems and missing relevant sources.
+Dependency cleanup — removed unused backend packages; frontend and backend requirements are separated; pip install --no-cache-dir in the Docker build.
 
-| Classification | Number of Questions |
-|---|---:|
-| Correct Retrieval | 10 |
-| Ranking Errors | 14 |
-| Retrieval Misses | 0 |
-| Mixed Errors | 0 |
+Memory Measurements (local Windows)
+Measurement	RAM
+Base Python process	16.87 MB
+After importing FastAPI	41.46 MB
+After importing SQLAlchemy	56.29 MB
+After importing ChromaDB	88.34 MB
+After importing Sentence Transformers	423.35 MB
+BGE model loaded (isolated)	543.57 MB
+Backend worker before lazy loading	450.56 MB
+Backend startup after lazy loading	442.58 MB
+Backend peak during a real query	602 MB
+Startup difference: 450.56 MB → 442.58 MB (~1.77% reduction).
 
-The analysis identified relevant sources ranked outside the final top 3 as the main retrieval issue.
+Deployment Implications
+The real-query peak of 602 MB exceeds the 512 MB Render limit tested.
 
-*Note: Candidate retrieval for this analysis included all 13 indexed chunks. Therefore, zero retrieval misses applies to this full-collection analysis and does not establish that a limited candidate search never misses a relevant source.*
+The backend is not compatible with a 512 MB instance in its current form.
 
-### 2. SQL Evaluation
+Startup memory alone is insufficient to judge deployment compatibility.
 
-A benchmark of 10 business questions evaluates:
+Further profiling is required; a hosting environment with more memory (e.g., Google Cloud Run with appropriate allocation) is being considered.
 
-- SQL generation success rate
-- SQL execution success rate
-- SQL semantic accuracy
+All memory figures are local Windows process measurements. Linux container consumption may differ.
 
-Latest completed evaluation report:
+Run Locally
+Prerequisites: Python 3.10+, MySQL 8.0+, Git, Groq API key.
 
-| Metric | Result |
-|---|---:|
-| SQL Generation Success Rate | 90% |
-| SQL Execution Success Rate | 90% |
-| SQL Semantic Accuracy | 100% |
-
-**Note:** Semantic accuracy was 100% among the nine successfully completed reference comparisons. One test did not complete successfully. The benchmark is relatively small, and these results should not be interpreted as a guarantee of production performance.
-
-### 3. Evaluation Summary
-
-The evaluation framework helped identify retrieval ranking issues, measure the impact of cross-encoder reranking, and understand how candidate retrieval size affects recall.
-
-The results demonstrate measurable improvements in retrieval ranking and coverage on the current benchmark while highlighting opportunities for further evaluation with a larger knowledge base and more diverse business questions.
-
-## 📁 Project Structure
-
-```text
-conversational-data-assistant/
-│
-├── backend/
-│   └── app/
-│       ├── api/
-│       ├── database/
-│       ├── rag/
-│       │   └── llm/
-│       ├── services/
-│       ├── sql/
-│       ├── config.py
-│       └── main.py
-│
-├── data/
-│   └── knowledge/
-│       ├── schemas/
-│       ├── relationships/
-│       ├── business_glossary/
-│       ├── business_rules/
-│       └── examples/
-│
-├── evaluation/
-│   ├── retrieval_benchmark.py
-│   ├── retrieval_metrics.py
-│   ├── run_retrieval_evaluation.py
-│   ├── sql_benchmark.py
-│   └── sql_evaluator.py
-│
-├── frontend/
-│   └── app.py
-│
-├── tests/
-├── docs/
-├── .env
-├── .gitignore
-└── README.md
-```
-
----
-
-## ⚙️ Run Nexa Locally
-
-Follow these steps to run the project on your local machine.
-
-### Prerequisites
-
-- Python 3.10 or later
-- MySQL 8.0 or later
-- Git
-- A Groq API key
-
-### Step 1: Clone the Repository
-
-```bash
+bash
 git clone https://github.com/purvisahu2004/AI-Powered-data-analysis-assistant.git
-
 cd AI-Powered-data-analysis-assistant
-```
-
-### Step 2: Create a Virtual Environment
-
-```bash
 python -m venv .venv
-```
-
-Activate it on Windows:
-
-```powershell
-.venv\Scripts\activate
-```
-
-### Step 3: Install Dependencies
-
-```bash
+# Windows: .venv\Scripts\activate
 pip install -r backend/requirements.txt
-```
+pip install -r frontend/requirements.txt
+Create .env in the project root:
 
-### Step 4: Configure Environment Variables
-
-Create a `.env` file in the project root directory.
-
-Add your own database credentials and Groq API key:
-
-```env
+env
 DB_HOST=localhost
 DB_PORT=3306
 DB_NAME=business_analytics
@@ -314,102 +191,95 @@ HISTORY_DB_USER=history_writer
 HISTORY_DB_PASSWORD=your_history_password
 
 GROQ_API_KEY=your_groq_api_key
-```
+Never commit .env or expose API keys. The business DB account should be read-only; the history account should have only query-history permissions.
 
-**Important:** Never commit your `.env` file or expose API keys and database passwords on GitHub.
+Start the backend:
 
-Configure the MySQL business database and query-history table before starting the application. The business database account should have read-only permissions, while the history account should have only the permissions required for query-history operations.
-
-### Step 5: Start the Backend
-
-Run the following commands from the project root:
-
-```powershell
+powershell
 $env:PYTHONPATH="backend"
+### uvicorn app.main:app --reload --app-dir backend
+### API: http://127.0.0.1:8000
 
-uvicorn app.main:app --reload --app-dir backend
-```
+### Swagger UI: http://127.0.0.1:8000/docs
 
-The FastAPI backend will start at:
+Start the frontend (separate terminal):
 
-```text
-http://127.0.0.1:8000
-```
+powershell
+### streamlit run frontend/app.py
+### Frontend: http://localhost:8501
 
-### Step 6: Open Swagger UI
+Docker Deployment
+Dockerfile.backend — FastAPI app and backend dependencies.
 
-Visit:
+Dockerfile.frontend — Streamlit app and frontend dependencies.
 
-```text
-http://127.0.0.1:8000/docs
-```
+.dockerignore — excludes virtual environments, secrets, and local ChromaDB data.
 
-Use Swagger UI to explore and test the available API endpoints.
+Cloud deployment is pending. Docker configuration and memory requirements must be validated in the target hosting environment before publishing live links.
 
-### Step 7: Start the Frontend
+Security Considerations
+Generated SQL is validated before execution.
 
-Open another terminal, activate the virtual environment, and run:
+Only SELECT queries are permitted by the current validator.
 
-```powershell
-streamlit run frontend/app.py
-```
+Business DB uses a dedicated read-only account.
 
-The frontend will normally open at:
+Credentials are stored in environment variables.
 
-```text
-http://localhost:8501
-```
+Query history uses a separate restricted account.
 
-You can now ask Nexa questions about your business database.
+The current validator provides basic SQL safety checks and is not a complete production security boundary. Query timeouts, table allowlists, resource limits, and stronger SQL policies are future hardening tasks.
 
----
+### Future Enhancements
+Dynamic database schema synchronization.
 
-## 🎬 Live Demo
+Stronger SQL safety policies and security evaluation.
 
-Explore the deployed application and API documentation:
+Larger SQL and RAG benchmark datasets.
 
-- **Live Application:** [Add deployed frontend URL here]
-- **Backend API:** [Add actual Render backend URL here]
-- **Swagger API Documentation:** [Add actual Render backend URL followed by /docs]
-- **GitHub Repository:** [AI-Powered Data Analysis Assistant](https://github.com/purvisahu2004/AI-Powered-data-analysis-assistant)
+Further embedding-model and inference-memory optimization.
 
-*Replace the demo placeholders with the actual deployed URLs before publishing this README.*
+Production deployment with appropriate resource allocation.
 
----
+Enhanced query performance and caching.
 
-## 🔐 Security Considerations
+Stronger authentication system to allow only real user to use the application.
 
-- Generated SQL is validated before execution.
-- Only SELECT queries are permitted by the current SQL validator.
-- The business database uses a dedicated read-only account.
-- API credentials and database passwords are stored in environment variables.
-- Query history uses a separate database account with restricted permissions.
+Project Structure
+text
+AI_Powered_Data_analysis_assistant/
+├── backend/
+│   └── app/
+│       ├── api/
+│       ├── database/
+│       ├── rag/
+│       │   └── llm/
+│       ├── services/
+│       ├── sql/
+│       ├── config.py
+│       └── main.py
+├── data/knowledge/
+│   ├── schemas/
+│   ├── relationships/
+│   ├── business_glossary/
+│   ├── business_rules/
+│   └── examples/
+├── evaluation/
+│   ├── retrieval_benchmark.py
+│   ├── retrieval_metrics.py
+│   ├── run_retrieval_evaluation.py
+│   ├── sql_benchmark.py
+│   └── sql_evaluator.py
+├── frontend/app.py
+├── Dockerfile.backend
+├── Dockerfile.frontend
+└── README.md
+Author
+Purvi Sahu — B.Tech, Artificial Intelligence and Data Science
 
-The current validator provides basic SQL safety checks; it is not a complete production security boundary. Additional controls such as query timeouts, table allowlists, resource limits, and stronger SQL policies are future hardening tasks.
+GitHub: purvisahu2004
 
----
+Repository: AI-Powered Data Analysis Assistant
 
-## 🔮 Future Enhancements
-
-- Dynamic database schema synchronization.
-- Stronger SQL safety policies and security evaluation.
-- More extensive SQL and RAG benchmark datasets.
-- Docker-based application packaging.
-- Improved deployment and production monitoring.
-- Enhanced query performance and caching.
-
----
-
-## 👩‍💻 Author
-
-**Purvi Sahu**
-
-B.Tech – Artificial Intelligence and Data Science
-
-GitHub: [purvisahu2004](https://github.com/purvisahu2004)
-
----
-
-### ⭐ Project Goal
-
-Nexa aims to bridge the gap between complex relational databases and everyday business users by making data analysis conversational, accessible, and context-aware.
+Goal
+Nexa bridges the gap between complex relational databases and everyday business users by making data analysis conversational, accessible, and context-aware.
