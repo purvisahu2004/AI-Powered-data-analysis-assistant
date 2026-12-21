@@ -116,25 +116,82 @@ Display the knowledge sources and retrieved chunks used to generate SQL, helping
 Evaluate SQL generation, execution, semantic correctness, and RAG retrieval quality using benchmark datasets and custom evaluation metrics.
 
 ---
-
 ## 📊 Evaluation Framework
 
-Nexa includes a custom evaluation framework to assess the quality of its RAG retrieval and SQL generation pipeline.
+Nexa includes a custom evaluation framework to assess the quality of its Retrieval-Augmented Generation (RAG) retrieval and SQL generation pipeline.
+### Chunking improvement: actual measured results
+We have these results from our experiments:
+Metric	Original chunking	Improved chunking
+Hit Rate@3	100%	100%
+Precision@3	62.50%	63.89%
+Recall@3	75.49%	76.18%
+MRR@3	91.67%	93.75%
+Indexed chunks	15	13
+### 1. RAG Retrieval Evaluation
 
-### RAG Retrieval Evaluation
+A benchmark of **24 manually labelled business questions** was created to evaluate retrieval performance across three difficulty levels:
 
-The retrieval benchmark measures:
+- Easy: 8 questions
+- Medium: 8 questions
+- Hard: 8 questions
 
-| Metric | Baseline Result |
+The benchmark evaluates retrieval using Hit Rate@3, Precision@3, Recall@3, and Mean Reciprocal Rank (MRR@3).
+
+#### Before and After Cross-Encoder Reranking
+
+| Metric | Before Reranking | After Reranking |
+|---|---:|---:|
+| Hit Rate@3 | 100% | 100% |
+| Precision@3 | 63.89% | 65.28% |
+| Recall@3 | 76.18% | 76.87% |
+| MRR@3 | 93.75% | 100% |
+
+**Key observations:**
+- Cross-encoder reranking improved Precision@3 and Recall@3.
+- MRR@3 improved from 93.75% to 100%, indicating better ranking of the first relevant source.
+- Hit Rate@3 remained at 100%.
+
+#### Top-K Retrieval Experiment
+
+An additional experiment evaluated how increasing the number of retrieved candidate chunks affects source-level recall.
+
+| Metric | Recall |
 |---|---:|
-| Hit Rate@3 | 100% |
-| Precision@3 | 72.22% |
-| Recall@3 | 79.17% |
-| MRR@3 | 100% |
+| Recall@3 | 67.57% |
+| Recall@10 | 98.13% |
+| Recall@20 | 100% |
 
-These results were obtained using a six-question benchmark with manually labelled relevant source documents.
+**Difficulty-wise Recall**
 
-### SQL Evaluation
+| Difficulty | Recall@3 | Recall@10 | Recall@20 |
+|---|---:|---:|---:|
+| Easy | 95.83% | 100% | 100% |
+| Medium | 53.12% | 96.88% | 100% |
+| Hard | 53.75% | 97.50% | 100% |
+
+**Key observations:**
+- Increasing candidate retrieval from 3 to 10 substantially improved recall.
+- Medium and hard questions benefited most from retrieving additional candidates.
+- Recall@20 reached 100% across all difficulty levels.
+
+*Note: The knowledge base currently contains 13 chunks from five source documents. Therefore, Recall@20 effectively measures retrieval of the entire available collection.*
+
+#### Question-Level Retrieval Error Analysis
+
+The benchmark was also analyzed to identify ranking problems and missing relevant sources.
+
+| Classification | Number of Questions |
+|---|---:|
+| Correct Retrieval | 10 |
+| Ranking Errors | 14 |
+| Retrieval Misses | 0 |
+| Mixed Errors | 0 |
+
+The analysis identified relevant sources ranked outside the final top 3 as the main retrieval issue.
+
+*Note: Candidate retrieval for this analysis included all 13 indexed chunks. Therefore, zero retrieval misses applies to this full-collection analysis and does not establish that a limited candidate search never misses a relevant source.*
+
+### 2. SQL Evaluation
 
 A benchmark of 10 business questions evaluates:
 
@@ -150,9 +207,13 @@ Latest completed evaluation report:
 | SQL Execution Success Rate | 90% |
 | SQL Semantic Accuracy | 100% |
 
-**Note:** Semantic accuracy was 100% among the nine successfully completed reference comparisons. One test did not complete successfully. The benchmark is relatively small and these results should not be interpreted as a guarantee of production performance.
+**Note:** Semantic accuracy was 100% among the nine successfully completed reference comparisons. One test did not complete successfully. The benchmark is relatively small, and these results should not be interpreted as a guarantee of production performance.
 
----
+### 3. Evaluation Summary
+
+The evaluation framework helped identify retrieval ranking issues, measure the impact of cross-encoder reranking, and understand how candidate retrieval size affects recall.
+
+The results demonstrate measurable improvements in retrieval ranking and coverage on the current benchmark while highlighting opportunities for further evaluation with a larger knowledge base and more diverse business questions.
 
 ## 📁 Project Structure
 
