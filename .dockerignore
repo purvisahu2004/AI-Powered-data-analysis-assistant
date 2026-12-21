@@ -1,0 +1,10 @@
+
+.git
+.github
+.venv
+__pycache__
+**/__pycache__
+.env
+chroma_db
+.pytest_cache
+*.pyc
