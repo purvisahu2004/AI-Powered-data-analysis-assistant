@@ -1,9 +1,9 @@
-### Nexa – AI Data Intelligence Assistant
+### ✨ Nexa – AI Data Intelligence Assistant
 Intelligence that speaks your data.
 
 Nexa is a conversational data analysis assistant that lets users query relational business databases in natural language. It uses RAG to retrieve schema and business context, an LLM to generate SQL, SQL validation for safety, and MySQL to return real results — then explains the output in plain language.
 
-Problem Statement
+### Problem Statement
 Business data lives in relational databases, but extracting insights requires SQL knowledge, schema understanding, and query expertise. Non-technical users struggle with questions like:
 
 Which are our top five selling products?
